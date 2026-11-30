@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101a2d" />
+  <title>Login Page</title>
+  <style>
+    :root {
+      --navy: #101a2d;
+      --navy-2: #172640;
+      --ink: #172033;
+      --muted: #718096;
+      --line: #e4e9f0;
+      --mint: #a8f0d2;
+      --mint-dark: #176b54;
+      --white: #fff;
+      --danger: #c0394b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 28px;
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 12% 12%, rgba(168,240,210,.20), transparent 28%),
+        radial-gradient(circle at 90% 88%, rgba(101,145,255,.22), transparent 30%),
+        #edf2f7;
+    }
+    .shell {
+      width: min(100%, 1020px);
+      min-height: 620px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      border-radius: 28px;
+      background: var(--white);
+      box-shadow: 0 28px 80px rgba(24, 39, 75, .18);
+    }
+    .visual {
+      position: relative;
+      isolation: isolate;
+      padding: 42px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      color: white;
+      background: linear-gradient(145deg, #101a2d 0%, #1c3150 62%, #244b58 100%);
+    }
+    .visual::before, .visual::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 50%;
+    }
+    .visual::before { width: 480px; height: 480px; right: -220px; top: 80px; }
+    .visual::after { width: 340px; height: 340px; right: -150px; top: 150px; }
+    .visual-copy { max-width: 390px; margin: 50px 0; }
+    .eyebrow { color: var(--mint); text-transform: uppercase; letter-spacing: 2.4px; font-size: 11px; font-weight: 800; }
+    .visual h1 { margin: 15px 0 18px; font-size: clamp(34px, 4vw, 49px); line-height: 1.08; letter-spacing: -1.8px; }
+    .visual-copy p { max-width: 340px; color: #c4d0df; line-height: 1.75; font-size: 14px; }
+    .orbit-card {
+      width: min(100%, 330px);
+      margin-top: 34px;
+      padding: 18px 20px;
+      display: flex; align-items: center; gap: 14px;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 17px;
+      background: rgba(255,255,255,.08);
+      backdrop-filter: blur(10px);
+    }
+    .orbit-icon { width: 42px; height: 42px; display:grid; place-items:center; border-radius: 13px; background: rgba(168,240,210,.16); color: var(--mint); font-size: 20px; }
+    .orbit-card strong { display:block; font-size: 13px; }
+    .orbit-card span { display:block; margin-top:4px; color:#b8c7d8; font-size:11px; }
+    .visual-foot { color: #9eafc2; font-size: 11px; }
+    .panel { padding: 54px clamp(28px, 5vw, 66px); display:flex; flex-direction:column; justify-content:center; }
+    .form-head { margin-bottom: 30px; }
+    .form-head h2 { margin:0 0 9px; font-size: 29px; letter-spacing: -.8px; }
+    .form-head p { margin:0; color:var(--muted); font-size:13px; line-height:1.6; }
+    .field { margin-bottom: 18px; }
+    label { display:block; margin-bottom:8px; font-size:12px; font-weight:700; color:#344054; }
+    .input-wrap { position:relative; }
+    input {
+      width:100%; height:49px; padding:0 14px;
+      border:1px solid var(--line); border-radius:11px;
+      outline:none; background:#fbfcfe; color:var(--ink);
+      font:inherit; font-size:13px; transition:.2s;
+    }
+    input:focus { border-color:#4a9c82; box-shadow:0 0 0 4px rgba(74,156,130,.12); background:#fff; }
+    input::placeholder { color:#a5afbd; }
+    .password-input { padding-right:72px; }
+    .show-btn {
+      position:absolute; right:11px; top:50%; transform:translateY(-50%);
+      border:0; background:none; color:#52716a; font-size:11px; font-weight:750; cursor:pointer;
+    }
+    .row { display:flex; justify-content:space-between; align-items:center; gap:12px; margin: 2px 0 23px; }
+    .remember { display:flex; align-items:center; gap:8px; color:#667085; font-size:11px; cursor:pointer; }
+    .remember input { width:14px; height:14px; margin:0; accent-color:#24785f; }
+    a, .text-btn { color:#26785f; text-decoration:none; font-size:11px; font-weight:700; cursor:pointer; }
+    a:hover, .text-btn:hover { text-decoration:underline; }
+    .primary {
+      width:100%; min-height:49px; border:0; border-radius:11px;
+      background:var(--navy); color:white; font:inherit; font-size:13px; font-weight:750;
+      cursor:pointer; transition:transform .18s, background .18s, box-shadow .18s;
+      box-shadow:0 8px 18px rgba(16,26,45,.15);
+    }
+    .primary:hover { background:#203653; transform:translateY(-1px); }
+    .primary:disabled { opacity:.65; cursor:wait; transform:none; }
+    .switch { margin:22px 0 0; text-align:center; color:#7b8797; font-size:12px; }
+    .switch button, .text-btn { padding:0; border:0; background:none; }
+    .switch button { color:#26785f; font-weight:750; cursor:pointer; font-size:12px; }
+    .message { display:none; margin:0 0 17px; padding:11px 13px; border-radius:10px; font-size:12px; line-height:1.5; }
+    .message.show { display:block; }
+    .message.error { color:var(--danger); background:#fff0f1; border:1px solid #f6d3d7; }
+    .message.success { color:#176b54; background:#eafaf3; border:1px solid #c8efdc; }
+    .fine-print { margin-top:30px; text-align:center; color:#a0a9b6; font-size:10px; }
+    .hidden { display:none !important; }
+    @media (max-width: 760px) {
+      body { padding:14px; background:#eaf0f6; }
+      .shell { width:min(100%, 460px); min-height:unset; grid-template-columns:1fr; border-radius:22px; }
+      .visual { display:none; }
+      .panel { padding:40px 27px 30px; }
+      .form-head h2 { font-size:27px; }
+      .fine-print { margin-top:26px; }
+    }
+    @media (max-width:360px) { .panel { padding:30px 20px 25px; } .row { align-items:flex-start; } }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="visual" aria-label="Welcome">
+      
+      <div class="visual-copy">
+        <div class="eyebrow">A clearer way forward</div>
+        <h1>Make space for what matters.</h1>
+        <p>A simple space to stay focused, keep things moving, and make every next step count.</p>
+        <div class="orbit-card">
+          <div class="orbit-icon">↗</div>
+          <div><strong>Your day, in good hands.</strong><span>Simple. Secure. Made for you.</span></div>
+        </div>
+      </div>
+      <div class="visual-foot">© 2026. All rights reserved.</div>
+    </section>
+
+    <section class="panel">
+      
+      <div class="form-head">
+        <h2 id="heading">Welcome back</h2>
+        <p id="subheading">Sign in to pick up right where you left off.</p>
+      </div>
+
+      <div id="message" class="message" role="status" aria-live="polite"></div>
+
+      <form id="authForm" novalidate>
+        <div class="field hidden" id="nameField">
+          <label for="name">Full name</label>
+          <input id="name" name="name" type="text" placeholder="Enter your name" autocomplete="name" />
+        </div>
+        <div class="field">
+          <label for="email">Email address</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="input-wrap">
+            <input class="password-input" id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required minlength="6" />
+            <button class="show-btn" type="button" id="togglePassword" aria-label="Show password">Show</button>
+          </div>
+        </div>
+        <div class="row" id="loginOptions">
+          <label class="remember"><input type="checkbox" id="remember" /> Remember me</label>
+          <button class="text-btn" type="button" id="forgotBtn">Forgot password?</button>
+        </div>
+        <button class="primary" id="submitBtn" type="submit">Sign in</button>
+      </form>
+
+      <p class="switch" id="switchText">New here? <button type="button" id="switchBtn">Create an account</button></p>
+      <div class="fine-print">Protected with care · Terms · Privacy</div>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById('authForm');
+    const heading = document.getElementById('heading');
+    const subheading = document.getElementById('subheading');
+    const message = document.getElementById('message');
+    const nameField = document.getElementById('nameField');
+    const nameInput = document.getElementById('name');
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const loginOptions = document.getElementById('loginOptions');
+    const submitBtn = document.getElementById('submitBtn');
+    const switchText = document.getElementById('switchText');
+    const switchBtn = document.getElementById('switchBtn');
+    const remember = document.getElementById('remember');
+    let mode = 'login';
+
+    // Restore only the remembered email address. Passwords are never saved in this demo.
+    const savedEmail = localStorage.getItem('northstarRememberedEmail');
+    if (savedEmail) {
+      emailInput.value = savedEmail;
+      remember.checked = true;
+    }
+
+    function showMessage(text, type = 'error') {
+      message.textContent = text;
+      message.className = `message show ${type}`;
+    }
+    function clearMessage() {
+      message.textContent = '';
+      message.className = 'message';
+    }
+
+    document.getElementById('togglePassword').addEventListener('click', function () {
+      const showing = passwordInput.type === 'text';
+      passwordInput.type = showing ? 'password' : 'text';
+      this.textContent = showing ? 'Show' : 'Hide';
+      this.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+    });
+
+    switchBtn.addEventListener('click', () => {
+      clearMessage();
+      mode = mode === 'login' ? 'signup' : 'login';
+      const signup = mode === 'signup';
+      heading.textContent = signup ? 'Create your account' : 'Welcome back';
+      subheading.textContent = signup ? 'A few details and you’re ready to go.' : 'Sign in to pick up right where you left off.';
+      nameField.classList.toggle('hidden', !signup);
+      nameInput.required = signup;
+      loginOptions.classList.toggle('hidden', signup);
+      submitBtn.textContent = signup ? 'Create account' : 'Sign in';
+      passwordInput.autocomplete = signup ? 'new-password' : 'current-password';
+      switchText.firstChild.textContent = signup ? 'Already have an account? ' : 'New here? ';
+      switchBtn.textContent = signup ? 'Sign in' : 'Create an account';
+    });
+
+    document.getElementById('forgotBtn').addEventListener('click', () => {
+      clearMessage();
+      const email = emailInput.value.trim();
+      if (!email || !emailInput.checkValidity()) {
+        showMessage('Enter a valid email address above first, then choose “Forgot password?”');
+        emailInput.focus();
+        return;
+      }
+      showMessage(`Password reset would be sent to ${email}. Connect this page to a backend or email service to send a real reset link.`, 'success');
+    });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      clearMessage();
+
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+      if (mode === 'signup' && !nameInput.value.trim()) {
+        showMessage('Please enter your name.');
+        nameInput.focus();
+        return;
+      }
+      if (!emailInput.checkValidity()) {
+        showMessage('Please enter a valid email address.');
+        emailInput.focus();
+        return;
+      }
+      if (password.length < 6) {
+        showMessage('Your password must be at least 6 characters long.');
+        passwordInput.focus();
+        return;
+      }
+
+      if (mode === 'login') {
+        if (remember.checked) localStorage.setItem('northstarRememberedEmail', email);
+        else localStorage.removeItem('northstarRememberedEmail');
+        showMessage('The form is working! Add your authentication API here to verify this sign-in securely.', 'success');
+      } else {
+        showMessage('Your details are valid. Connect a registration endpoint to create and store the account securely.', 'success');
+      }
+    });
+  </script>
+</body>
+</html>
